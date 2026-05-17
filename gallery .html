@@ -1,87 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photography Gallery</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Muntazir Photography</title>
+  <style>
+    :root { --red: #c0141c; --black: #000000; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { background: var(--black); color: white; }
+    header { text-align: center; padding: 40px; border-bottom: 2px solid var(--red); }
+    header h1 { color: var(--red); font-size: 40px; letter-spacing: 2px; }
+    
+    .gallery {
+      width: 90%; margin: 40px auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+    }
+    .photo { overflow: hidden; border-radius: 10px; border: 1px solid #333; background: #111; }
+    .photo img { width: 100%; height: 350px; object-fit: cover; cursor: pointer; transition: 0.4s; }
+    .photo img:hover { transform: scale(1.05); filter: brightness(70%); }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
-
-body{
-    background:#111;
-    color:white;
-}
-
-header{
-    text-align:center;
-    padding:30px;
-    background:black;
-}
-
-header h1{
-    font-size:40px;
-}
-
-.gallery{
-    width:90%;
-    margin:40px auto;
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
-    gap:20px;
-}
-
-.gallery img{
-    width:100%;
-    height:300px;
-    object-fit:cover;
-    border-radius:10px;
-    transition:0.4s;
-}
-
-.gallery img:hover{
-    transform:scale(1.05);
-}
-
-footer{
-    text-align:center;
-    padding:20px;
-    background:black;
-}
-</style>
-
+    /* Lightbox Styles */
+    #lightbox {
+      display: none; position: fixed; z-index: 9999;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9); align-items: center; justify-content: center;
+    }
+    #lightbox img { max-width: 90%; max-height: 80%; border: 2px solid var(--red); }
+    .close-lb { position: absolute; top: 20px; right: 30px; font-size: 40px; cursor: pointer; color: var(--red); }
+  </style>
 </head>
 <body>
 
 <header>
-    <h1>My Photography Gallery</h1>
-    <p>Beautiful Nature Collection</p>
+  <h1>Muntazir Photography</h1>
+  <p>Nature & City Collection</p>
 </header>
 
-<section class="gallery">
+<<section class="gallery">
+
+
 
     <img src="https://picsum.photos/id/1015/600/400" alt="Photo">
 
+
+
     <img src="https://picsum.photos/id/1016/600/400" alt="Photo">
+
+
 
     <img src="https://picsum.photos/id/1025/600/400" alt="Photo">
 
+
+
     <img src="https://picsum.photos/id/1035/600/400" alt="Photo">
+
+
 
     <img src="https://picsum.photos/id/1043/600/400" alt="Photo">
 
+
+
     <img src="https://picsum.photos/id/1050/600/400" alt="Photo">
 
+
+
+</section><section class="gallery">
+
+
+
+    <img src="https://picsum.photos/id/1015/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1016/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1025/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1035/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1043/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1050/600/400" alt="Photo">
+
+
+
+</section><section class="gallery">
+
+
+
+    <img src="https://picsum.photos/id/1015/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1016/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1025/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1035/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1043/600/400" alt="Photo">
+
+
+
+    <img src="https://picsum.photos/id/1050/600/400" alt="Photo">
+
+
+
 </section>
+<div id="lightbox">
+  <span class="close-lb" onclick="closeLightbox()">&times;</span>
+  <img id="lightbox-img" src="">
+</div>
 
-<footer>
-    <p>© 2026 Photography Website</p>
-</footer>
-
+<script src="script.js"></script>
 </body>
 </html>
